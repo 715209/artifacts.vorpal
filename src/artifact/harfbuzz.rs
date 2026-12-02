@@ -101,7 +101,7 @@ impl<'a> Harfbuzz<'a> {
             export PKG_CONFIG_PATH=\"{freetype_path}/lib/pkgconfig:{glib_path}/lib/pkgconfig:{libpng_path}/lib/pkgconfig:{libffi_path}/lib/pkgconfig:{pcre2_path}/lib/pkgconfig:/usr/lib/pkgconfig\"
             export CFLAGS=\"-I{freetype_path}/include -I{glib_path}/include\"
             export CXXFLAGS=\"$CFLAGS\"
-            export LDFLAGS=\"-L{freetype_path}/lib -L{glib_path}/lib -L{libpng_path}/lib -L{libffi_path}/lib -L{pcre2_path}/lib -Wl,-rpath,{freetype_path}/lib -Wl,-rpath,{glib_path}/lib -Wl,-rpath,{libpng_path}/lib -Wl,-rpath,{libffi_path}/lib -Wl,-rpath,{pcre2_path}/lib\"
+            export LDFLAGS=\"-Wl,--disable-new-dtags -L{freetype_path}/lib -L{glib_path}/lib -L{libpng_path}/lib -L{libffi_path}/lib -L{pcre2_path}/lib -Wl,-rpath,{freetype_path}/lib -Wl,-rpath,{glib_path}/lib -Wl,-rpath,{libpng_path}/lib -Wl,-rpath,{libffi_path}/lib -Wl,-rpath,{pcre2_path}/lib\"
             export LD_LIBRARY_PATH=\"{freetype_path}/lib:{glib_path}/lib:{libpng_path}/lib:{libffi_path}/lib:{pcre2_path}/lib\"
             pushd ./source/{name}/{name}-{version}
             meson setup build --prefix=\"$VORPAL_OUTPUT\" --libdir=lib --buildtype=release \

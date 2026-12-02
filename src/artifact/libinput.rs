@@ -85,7 +85,7 @@ impl<'a> Libinput<'a> {
             export PATH=\"{meson_path}/bin:{ninja_path}/bin:{pkg_config_path}/bin:{cpython_path}/bin:$PATH\"
             export PKG_CONFIG_PATH=\"{libevdev_path}/lib/pkgconfig:{mtdev_path}/lib/pkgconfig:{systemd_path}/lib/pkgconfig\"
             export CFLAGS=\"-I{libevdev_path}/include -I{mtdev_path}/include -I{systemd_path}/include\"
-            export LDFLAGS=\"-L{libevdev_path}/lib -L{mtdev_path}/lib -L{systemd_path}/lib -Wl,-rpath,{libevdev_path}/lib -Wl,-rpath,{mtdev_path}/lib -Wl,-rpath-link,{systemd_path}/lib\"
+            export LDFLAGS=\"-Wl,--disable-new-dtags -L{libevdev_path}/lib -L{mtdev_path}/lib -L{systemd_path}/lib -Wl,-rpath,{libevdev_path}/lib -Wl,-rpath,{mtdev_path}/lib -Wl,-rpath-link,{systemd_path}/lib\"
             export LD_LIBRARY_PATH=\"{libevdev_path}/lib:{mtdev_path}/lib:{systemd_path}/lib\"
             pushd ./source/{name}/{name}-{version}
             meson setup build --prefix=\"$VORPAL_OUTPUT\" --libdir=lib --buildtype=release \

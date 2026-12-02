@@ -72,7 +72,7 @@ impl<'a> Fontconfig<'a> {
             export PATH=\"{meson_path}/bin:{ninja_path}/bin:{pkg_config_path}/bin:{gperf_path}/bin:{cpython_path}/bin:$PATH\"
             export PKG_CONFIG_PATH=\"{expat_path}/lib/pkgconfig:{freetype_path}/lib/pkgconfig:{libpng_path}/lib/pkgconfig:/usr/lib/pkgconfig\"
             export CFLAGS=\"-I{expat_path}/include -I{freetype_path}/include -I{libpng_path}/include\"
-            export LDFLAGS=\"-L{expat_path}/lib -L{freetype_path}/lib -L{libpng_path}/lib -Wl,-rpath,{expat_path}/lib -Wl,-rpath,{freetype_path}/lib -Wl,-rpath,{libpng_path}/lib\"
+            export LDFLAGS=\"-Wl,--disable-new-dtags -L{expat_path}/lib -L{freetype_path}/lib -L{libpng_path}/lib -Wl,-rpath,{expat_path}/lib -Wl,-rpath,{freetype_path}/lib -Wl,-rpath,{libpng_path}/lib\"
             export LD_LIBRARY_PATH=\"{expat_path}/lib:{freetype_path}/lib:{libpng_path}/lib\"
             pushd ./source/{name}/{name}-{version}
             meson setup build --prefix=\"$VORPAL_OUTPUT\" --libdir=lib --buildtype=release \

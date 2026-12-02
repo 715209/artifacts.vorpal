@@ -116,7 +116,7 @@ impl Alacritty {
             export PKG_CONFIG_PATH=\"{pkg_config_search}\"
             export LIBRARY_PATH=\"{library_path}\"
             export LD_LIBRARY_PATH=\"{library_path}\"
-            export RUSTFLAGS=\"-C link-arg=-Wl,-rpath,{rpath_arg}\"
+            export RUSTFLAGS=\"-C link-arg=-Wl,--disable-new-dtags -C link-arg=-Wl,-rpath,{rpath_arg}\"
 
             pushd ./source/{name}/alacritty-{version}
             cargo build --release --manifest-path alacritty/Cargo.toml --no-default-features --features wayland

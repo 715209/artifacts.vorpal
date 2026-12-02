@@ -23,6 +23,7 @@ impl Pcre2 {
         let source = ArtifactSource::new(name, &path).build();
         let script = formatdoc! {"
             mkdir -p \"$VORPAL_OUTPUT\"
+            export LDFLAGS=\"-Wl,--disable-new-dtags\"
             pushd ./source/{name}/{name}-{version}
             ./configure \
                 --prefix=\"$VORPAL_OUTPUT\" \

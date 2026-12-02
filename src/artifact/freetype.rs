@@ -43,7 +43,7 @@ impl<'a> Freetype<'a> {
             export PATH=\"{meson_path}/bin:{ninja_path}/bin:{pkg_config_path}/bin:{cpython_path}/bin:$PATH\"
             export PKG_CONFIG_PATH=\"{libpng_path}/lib/pkgconfig:/usr/lib/pkgconfig\"
             export CFLAGS=\"-I{libpng_path}/include\"
-            export LDFLAGS=\"-L{libpng_path}/lib -Wl,-rpath,{libpng_path}/lib\"
+            export LDFLAGS=\"-Wl,--disable-new-dtags -L{libpng_path}/lib -Wl,-rpath,{libpng_path}/lib\"
             export LD_LIBRARY_PATH=\"{libpng_path}/lib\"
             pushd ./source/{name}/{name}-{version}
             meson setup build --prefix=\"$VORPAL_OUTPUT\" --libdir=lib --buildtype=release \

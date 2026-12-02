@@ -56,7 +56,7 @@ impl<'a> Glib<'a> {
             export PATH=\"{meson_path}/bin:{ninja_path}/bin:{pkg_config_path}/bin:{cpython_path}/bin:$PATH\"
             export PKG_CONFIG_PATH=\"{libffi_path}/lib/pkgconfig:{pcre2_path}/lib/pkgconfig:/usr/lib/pkgconfig\"
             export CFLAGS=\"-I{libffi_path}/include -I{pcre2_path}/include\"
-            export LDFLAGS=\"-L{libffi_path}/lib -L{pcre2_path}/lib -Wl,-rpath,$VORPAL_OUTPUT/lib -Wl,-rpath,{libffi_path}/lib -Wl,-rpath,{pcre2_path}/lib\"
+            export LDFLAGS=\"-Wl,--disable-new-dtags -L{libffi_path}/lib -L{pcre2_path}/lib -Wl,-rpath,$VORPAL_OUTPUT/lib -Wl,-rpath,{libffi_path}/lib -Wl,-rpath,{pcre2_path}/lib\"
             export LD_LIBRARY_PATH=\"{libffi_path}/lib:{pcre2_path}/lib\"
             pushd ./source/{name}/{name}-{version}
             meson setup build --prefix=\"$VORPAL_OUTPUT\" --libdir=lib --buildtype=release \
