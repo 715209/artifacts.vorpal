@@ -141,8 +141,7 @@ pub async fn build_mako(context: &mut ConfigContext) -> Result<String> {
         format!("https://files.pythonhosted.org/packages/source/M/Mako/{name}-{version}.tar.gz");
     let markupsafe_path =
         "https://files.pythonhosted.org/packages/source/M/MarkupSafe/markupsafe-3.0.3.tar.gz";
-    let pyyaml_path =
-        "https://files.pythonhosted.org/packages/source/p/pyyaml/pyyaml-6.0.2.tar.gz";
+    let pyyaml_path = "https://files.pythonhosted.org/packages/source/p/pyyaml/pyyaml-6.0.2.tar.gz";
     let packaging_path =
         "https://files.pythonhosted.org/packages/source/p/packaging/packaging-24.2.tar.gz";
     let source = ArtifactSource::new(name, &path).build();
@@ -158,7 +157,12 @@ pub async fn build_mako(context: &mut ConfigContext) -> Result<String> {
     };
     let steps = vec![step::shell(context, &[], &[], script, &[]).await?];
     Artifact::new(name, steps, vec![Aarch64Linux, X8664Linux])
-        .with_sources(vec![source, markupsafe_source, pyyaml_source, packaging_source])
+        .with_sources(vec![
+            source,
+            markupsafe_source,
+            pyyaml_source,
+            packaging_source,
+        ])
         .build(context)
         .await
 }
@@ -408,6 +412,7 @@ pub async fn build_libxcrypt(context: &mut ConfigContext) -> Result<String> {
 
 /// Minimal `libudev` + `libsystemd` built from systemd 258.2 for build-time linking.
 /// At runtime, binaries resolve `libudev.so.1` and `libsystemd.so.0` from the OS `/usr/lib`.
+#[allow(clippy::too_many_arguments)]
 pub async fn build_systemd_libs(
     context: &mut ConfigContext,
     cpython: &str,
@@ -520,6 +525,7 @@ pub async fn build_systemd_libs(
 
 /// Minimal link-only Mesa (`libgbm` + `libEGL` + `libGLESv2` headers and SONAME libs, zero LLVM).
 /// User binaries do NOT add this to RPATH; at runtime they resolve from `/run/opengl-driver/lib`.
+#[allow(clippy::too_many_arguments)]
 pub async fn build_mesa_stubs(
     context: &mut ConfigContext,
     cpython: &str,

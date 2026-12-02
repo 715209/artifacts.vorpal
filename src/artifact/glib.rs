@@ -43,9 +43,7 @@ impl<'a> Glib<'a> {
         };
         let name = "glib";
         let version = "2.84.2";
-        let path = format!(
-            "https://download.gnome.org/sources/glib/2.84/{name}-{version}.tar.xz"
-        );
+        let path = format!("https://download.gnome.org/sources/glib/2.84/{name}-{version}.tar.xz");
         let source = ArtifactSource::new(name, &path).build();
         let meson_path = get_env_key(&tools.meson);
         let ninja_path = get_env_key(&tools.ninja);

@@ -175,9 +175,7 @@ impl<'a> Pango<'a> {
         };
         let name = "pango";
         let version = "1.56.3";
-        let path = format!(
-            "https://download.gnome.org/sources/pango/1.56/{name}-{version}.tar.xz"
-        );
+        let path = format!("https://download.gnome.org/sources/pango/1.56/{name}-{version}.tar.xz");
         let source = ArtifactSource::new(name, &path).build();
         let meson_path = get_env_key(&tools.meson);
         let ninja_path = get_env_key(&tools.ninja);

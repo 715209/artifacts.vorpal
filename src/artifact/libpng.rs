@@ -17,9 +17,8 @@ impl Libpng {
     pub async fn build(self, context: &mut ConfigContext) -> Result<String> {
         let name = "libpng";
         let version = "1.6.47";
-        let path = format!(
-            "https://github.com/pnggroup/libpng/archive/refs/tags/v{version}.tar.gz"
-        );
+        let path =
+            format!("https://github.com/pnggroup/libpng/archive/refs/tags/v{version}.tar.gz");
         let source = ArtifactSource::new(name, &path).build();
         let script = formatdoc! {"
             mkdir -p \"$VORPAL_OUTPUT\"

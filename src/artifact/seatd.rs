@@ -47,7 +47,8 @@ impl<'a> Seatd<'a> {
         };
         let name = "seatd";
         let version = "0.9.1";
-        let path = format!("https://github.com/kennylevinsen/seatd/archive/refs/tags/{version}.tar.gz");
+        let path =
+            format!("https://github.com/kennylevinsen/seatd/archive/refs/tags/{version}.tar.gz");
         let source = ArtifactSource::new(name, &path).build();
         let meson_path = get_env_key(&tools.meson);
         let ninja_path = get_env_key(&tools.ninja);

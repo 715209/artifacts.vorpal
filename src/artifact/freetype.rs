@@ -30,9 +30,8 @@ impl<'a> Freetype<'a> {
         };
         let name = "freetype";
         let version = "2.13.3";
-        let path = format!(
-            "https://download.savannah.gnu.org/releases/freetype/{name}-{version}.tar.xz"
-        );
+        let path =
+            format!("https://download.savannah.gnu.org/releases/freetype/{name}-{version}.tar.xz");
         let source = ArtifactSource::new(name, &path).build();
         let meson_path = get_env_key(&tools.meson);
         let ninja_path = get_env_key(&tools.ninja);

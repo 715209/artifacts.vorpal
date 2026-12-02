@@ -19,9 +19,7 @@ impl Libevdev {
         let tools = BaseBuildTools::build(context).await?;
         let name = "libevdev";
         let version = "1.13.4";
-        let path = format!(
-            "https://www.freedesktop.org/software/libevdev/{name}-{version}.tar.xz"
-        );
+        let path = format!("https://www.freedesktop.org/software/libevdev/{name}-{version}.tar.xz");
         let source = ArtifactSource::new(name, &path).build();
         let meson_path = get_env_key(&tools.meson);
         let ninja_path = get_env_key(&tools.ninja);
