@@ -1,35 +1,131 @@
 use anyhow::Result;
 use vorpal_artifacts::{
     artifact::{
-        abtop::Abtop, agento11y::Agento11y, argocd::Argocd, awscli2::Awscli2, azure_cli::AzureCli,
-        bash_language_server::BashLanguageServer, bat::Bat, beads::Beads, bottom::Bottom,
-        cmake::Cmake, crane::Crane, cue::Cue, delta::Delta, direnv::Direnv,
+        abtop::Abtop, agento11y::Agento11y, alacritty::Alacritty, argocd::Argocd, awscli2::Awscli2,
+        azure_cli::AzureCli, bash_language_server::BashLanguageServer, bat::Bat, beads::Beads,
+        bottom::Bottom, cairo::Cairo, cmake::Cmake, crane::Crane, cue::Cue,
+        dejavu_fonts::DejavuFonts, delta::Delta, direnv::Direnv,
         dockerfile_language_server::DockerfileLanguageServer, doppler::Doppler, eksctl::Eksctl,
-        fd::Fd, ffmpeg::Ffmpeg, fluxcd::Fluxcd, fzf::Fzf, gitleaks::Gitleaks, glow::Glow,
-        golangci_lint::GolangciLint, govulncheck::Govulncheck, gpg::Gpg, gum::Gum, helm::Helm,
-        herdr::Herdr, hunk::Hunk, jj::Jj, jq::Jq, json_c::JsonC, just::Just, k9s::K9s, kind::Kind,
-        kn::Kn, kubectl::Kubectl, kubeseal::Kubeseal, lazygit::Lazygit, libassuan::Libassuan,
-        libevent::Libevent, libgcrypt::Libgcrypt, libgpg_error::LibgpgError, libksba::Libksba,
-        libuv::Libuv, libwebsockets::Libwebsockets, lima::Lima,
-        lua_language_server::LuaLanguageServer, mbedtls::Mbedtls, ncurses::Ncurses, neovim::Neovim,
-        nginx::Nginx, nnn::Nnn, npth::Npth, op::Op, openapi_generator_cli::OpenapiGeneratorCli,
-        opencode::Opencode, openjdk::Openjdk, pi::Pi, pkg_config::PkgConfig, readline::Readline,
-        ripgrep::Ripgrep, rumdl::Rumdl, sccache::Sccache, sesh::Sesh, skopeo::Skopeo,
-        sqlite3::Sqlite3, starship::Starship, talosctl::Talosctl, terraform::Terraform,
-        terraform_docs::TerraformDocs, terraform_ls::TerraformLs, tmux::Tmux,
+        fd::Fd, ffmpeg::Ffmpeg, fluxcd::Fluxcd, fontconfig::Fontconfig, freetype::Freetype,
+        fribidi::Fribidi, fzf::Fzf, gitleaks::Gitleaks, glib::Glib, glow::Glow,
+        golangci_lint::GolangciLint, govulncheck::Govulncheck, gpg::Gpg, gum::Gum,
+        harfbuzz::Harfbuzz, helm::Helm, herdr::Herdr, hunk::Hunk, jj::Jj, jq::Jq, json_c::JsonC,
+        just::Just, k9s::K9s, kind::Kind, kn::Kn, kubectl::Kubectl, kubeseal::Kubeseal,
+        lazygit::Lazygit, libassuan::Libassuan, libdisplay_info::LibdisplayInfo,
+        libevdev::Libevdev, libevent::Libevent, libgcrypt::Libgcrypt, libgpg_error::LibgpgError,
+        libinput::Libinput, libksba::Libksba, libpng::Libpng, libuv::Libuv,
+        libwebsockets::Libwebsockets, libxkbcommon::Libxkbcommon, lima::Lima,
+        lua_language_server::LuaLanguageServer, mbedtls::Mbedtls, mtdev::Mtdev, ncurses::Ncurses,
+        neovim::Neovim, nginx::Nginx, niri::Niri, nnn::Nnn, npth::Npth, op::Op,
+        openapi_generator_cli::OpenapiGeneratorCli, opencode::Opencode, openjdk::Openjdk,
+        pango::Pango, pcre2::Pcre2, pi::Pi, pixman::Pixman, pkg_config::PkgConfig,
+        readline::Readline, ripgrep::Ripgrep, rumdl::Rumdl, sccache::Sccache, seatd::Seatd,
+        sesh::Sesh, skopeo::Skopeo, sqlite3::Sqlite3, starship::Starship, talosctl::Talosctl,
+        terraform::Terraform, terraform_docs::TerraformDocs, terraform_ls::TerraformLs, tmux::Tmux,
         tree_sitter::TreeSitter, ttyd::Ttyd, typescript::Typescript,
         typescript_language_server::TypescriptLanguageServer, umoci::Umoci, uv::Uv, vhs::Vhs,
         virtctl::Virtctl, vscode_langservers_extracted::VscodeLangserversExtracted, x264::X264,
-        yaml_language_server::YamlLanguageServer, yq::Yq, zoxide::Zoxide, zsh::Zsh,
+        xkeyboard_config::XkeyboardConfig, yaml_language_server::YamlLanguageServer, yq::Yq,
+        zoxide::Zoxide, zsh::Zsh,
     },
     ProjectEnvironment, DEFAULT_SYSTEMS,
 };
-use vorpal_sdk::context::get_context;
+use vorpal_sdk::{
+    api::artifact::ArtifactSystem::{Aarch64Linux, X8664Linux},
+    context::get_context,
+};
 
 #[tokio::main]
 async fn main() -> Result<()> {
     let mut owned_context = get_context().await?;
     let context = &mut owned_context;
+
+    // Fast-path Linux Wayland desktop artifacts so building them does not download unrelated sources
+    if matches!(context.get_system(), Aarch64Linux | X8664Linux) {
+        match context.get_artifact_name() {
+            "alacritty" => {
+                Alacritty::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "cairo" => {
+                Cairo::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "dejavu-fonts" => {
+                DejavuFonts::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "fontconfig" => {
+                Fontconfig::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "freetype" => {
+                Freetype::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "fribidi" => {
+                Fribidi::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "glib" => {
+                Glib::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "harfbuzz" => {
+                Harfbuzz::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "libdisplay-info" => {
+                LibdisplayInfo::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "libevdev" => {
+                Libevdev::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "libinput" => {
+                Libinput::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "libpng" => {
+                Libpng::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "libxkbcommon" => {
+                Libxkbcommon::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "mtdev" => {
+                Mtdev::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "niri" => {
+                Niri::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "pango" => {
+                Pango::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "pcre2" => {
+                Pcre2::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "pixman" => {
+                Pixman::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "seatd" => {
+                Seatd::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            "xkeyboard-config" => {
+                XkeyboardConfig::new().build(context).await?;
+                return owned_context.run().await;
+            }
+            _ => {}
+        }
+    }
 
     // Artifacts
 
@@ -121,6 +217,30 @@ async fn main() -> Result<()> {
     Yq::new().build(context).await?;
     Zoxide::new().build(context).await?;
     Zsh::new().build(context).await?;
+
+    // Linux Wayland desktop artifacts
+    if matches!(context.get_system(), Aarch64Linux | X8664Linux) {
+        Alacritty::new().build(context).await?;
+        Cairo::new().build(context).await?;
+        DejavuFonts::new().build(context).await?;
+        Fontconfig::new().build(context).await?;
+        Freetype::new().build(context).await?;
+        Fribidi::new().build(context).await?;
+        Glib::new().build(context).await?;
+        Harfbuzz::new().build(context).await?;
+        LibdisplayInfo::new().build(context).await?;
+        Libevdev::new().build(context).await?;
+        Libinput::new().build(context).await?;
+        Libpng::new().build(context).await?;
+        Libxkbcommon::new().build(context).await?;
+        Mtdev::new().build(context).await?;
+        Niri::new().build(context).await?;
+        Pango::new().build(context).await?;
+        Pcre2::new().build(context).await?;
+        Pixman::new().build(context).await?;
+        Seatd::new().build(context).await?;
+        XkeyboardConfig::new().build(context).await?;
+    }
 
     // Development Environment
 
