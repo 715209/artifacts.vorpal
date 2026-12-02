@@ -40,93 +40,6 @@ async fn main() -> Result<()> {
     let mut owned_context = get_context().await?;
     let context = &mut owned_context;
 
-    // Fast-path Linux Wayland desktop artifacts so building them does not download unrelated sources
-    if matches!(context.get_system(), Aarch64Linux | X8664Linux) {
-        match context.get_artifact_name() {
-            "alacritty" => {
-                Alacritty::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "cairo" => {
-                Cairo::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "dejavu-fonts" => {
-                DejavuFonts::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "fontconfig" => {
-                Fontconfig::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "freetype" => {
-                Freetype::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "fribidi" => {
-                Fribidi::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "glib" => {
-                Glib::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "harfbuzz" => {
-                Harfbuzz::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "libdisplay-info" => {
-                LibdisplayInfo::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "libevdev" => {
-                Libevdev::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "libinput" => {
-                Libinput::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "libpng" => {
-                Libpng::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "libxkbcommon" => {
-                Libxkbcommon::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "mtdev" => {
-                Mtdev::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "niri" => {
-                Niri::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "pango" => {
-                Pango::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "pcre2" => {
-                Pcre2::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "pixman" => {
-                Pixman::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "seatd" => {
-                Seatd::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            "xkeyboard-config" => {
-                XkeyboardConfig::new().build(context).await?;
-                return owned_context.run().await;
-            }
-            _ => {}
-        }
-    }
-
     // Artifacts
 
     Abtop::new().build(context).await?;
@@ -218,7 +131,6 @@ async fn main() -> Result<()> {
     Zoxide::new().build(context).await?;
     Zsh::new().build(context).await?;
 
-    // Linux Wayland desktop artifacts
     if matches!(context.get_system(), Aarch64Linux | X8664Linux) {
         Alacritty::new().build(context).await?;
         Cairo::new().build(context).await?;
