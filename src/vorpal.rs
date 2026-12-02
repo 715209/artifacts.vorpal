@@ -3,7 +3,7 @@ use vorpal_artifacts::{
     artifact::{
         abtop::Abtop, agento11y::Agento11y, argocd::Argocd, awscli2::Awscli2, azure_cli::AzureCli,
         bash_language_server::BashLanguageServer, bat::Bat, beads::Beads, bottom::Bottom,
-        cmake::Cmake, crane::Crane, cue::Cue, delta::Delta, direnv::Direnv,
+        cmake::Cmake, crane::Crane, cue::Cue, delta::Delta, devin_cli::DevinCli, direnv::Direnv,
         dockerfile_language_server::DockerfileLanguageServer, doppler::Doppler, eksctl::Eksctl,
         fd::Fd, ffmpeg::Ffmpeg, fluxcd::Fluxcd, fzf::Fzf, gitleaks::Gitleaks, glow::Glow,
         golangci_lint::GolangciLint, govulncheck::Govulncheck, gpg::Gpg, gum::Gum, helm::Helm,
@@ -46,6 +46,7 @@ async fn main() -> Result<()> {
     Crane::new().build(context).await?;
     Cue::new().build(context).await?;
     Delta::new().build(context).await?;
+    DevinCli::new().build(context).await?;
     Direnv::new().build(context).await?;
     DockerfileLanguageServer::new().build(context).await?;
     Doppler::new().build(context).await?;

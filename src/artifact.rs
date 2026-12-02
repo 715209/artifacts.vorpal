@@ -11,6 +11,7 @@ pub mod cmake;
 pub mod crane;
 pub mod cue;
 pub mod delta;
+pub mod devin_cli;
 pub mod direnv;
 pub mod dockerfile_language_server;
 pub mod doppler;
