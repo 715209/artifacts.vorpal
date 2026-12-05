@@ -1602,6 +1602,14 @@ platform = "x86_64-linux"
 
 [[sources]]
 name = "btop"
+path = "https://github.com/aristocratos/btop/releases/download/v1.4.8/btop-aarch64-unknown-linux-musl.tar.gz"
+includes = []
+excludes = []
+digest = "5bd2284e750530a2a7bec52121542edbb5904e09837619c08fd747fc90a6f588"
+platform = "aarch64-linux"
+
+[[sources]]
+name = "btop"
 path = "https://github.com/aristocratos/btop/releases/download/v1.4.8/btop-x86_64-unknown-linux-musl.tar.gz"
 includes = []
 excludes = []
@@ -2474,6 +2482,14 @@ platform = "x86_64-linux"
 
 [[sources]]
 name = "firefox"
+path = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/linux-aarch64/en-US/firefox-161.0.1.tar.xz"
+includes = []
+excludes = []
+digest = "4af946babae511beeb12edc3a68cf2b2967c28855d5d6f9066fa6b275b990933"
+platform = "aarch64-linux"
+
+[[sources]]
+name = "firefox"
 path = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/linux-x86_64/en-US/firefox-161.0.1.tar.xz"
 includes = []
 excludes = []
@@ -3062,6 +3078,30 @@ path = "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.
 includes = []
 excludes = []
 digest = "e3d39b4f07005020272b53125733dbfea4fd39a00bc1996844242d0f151cf85f"
+platform = "aarch64-darwin"
+
+[[sources]]
+name = "htop"
+path = "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz"
+includes = []
+excludes = []
+digest = "e3d39b4f07005020272b53125733dbfea4fd39a00bc1996844242d0f151cf85f"
+platform = "aarch64-linux"
+
+[[sources]]
+name = "htop"
+path = "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz"
+includes = []
+excludes = []
+digest = "e3d39b4f07005020272b53125733dbfea4fd39a00bc1996844242d0f151cf85f"
+platform = "x86_64-darwin"
+
+[[sources]]
+name = "htop"
+path = "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz"
+includes = []
+excludes = []
+digest = "e3d39b4f07005020272b53125733dbfea4fd39a00bc1996844242d0f151cf85f"
 platform = "x86_64-linux"
 
 [[sources]]
@@ -3439,6 +3479,30 @@ includes = []
 excludes = []
 digest = "a96d8b341ccf9fe456c43ae04ecbc08a885f344d6f1ea5e6b805de3cb0ba8b53"
 platform = "x86_64-linux"
+
+[[sources]]
+name = "less"
+path = "https://greenwoodsoftware.com/less/less-710.tar.gz"
+includes = []
+excludes = []
+digest = "d9668ed23711291962e9ae5e1887d41b4ce37f5e2dd67f429a91691a9dc1ffea"
+platform = "aarch64-darwin"
+
+[[sources]]
+name = "less"
+path = "https://greenwoodsoftware.com/less/less-710.tar.gz"
+includes = []
+excludes = []
+digest = "d9668ed23711291962e9ae5e1887d41b4ce37f5e2dd67f429a91691a9dc1ffea"
+platform = "aarch64-linux"
+
+[[sources]]
+name = "less"
+path = "https://greenwoodsoftware.com/less/less-710.tar.gz"
+includes = []
+excludes = []
+digest = "d9668ed23711291962e9ae5e1887d41b4ce37f5e2dd67f429a91691a9dc1ffea"
+platform = "x86_64-darwin"
 
 [[sources]]
 name = "less"
@@ -6519,6 +6583,14 @@ includes = []
 excludes = []
 digest = "c96d56c27c33fa4c7ce81a34281772bc84684f8ef119c061cb896864831827d6"
 platform = "x86_64-darwin"
+
+[[sources]]
+name = "vscode"
+path = "https://update.code.visualstudio.com/1.149.0/linux-arm64/stable"
+includes = []
+excludes = []
+digest = "b7a8f857922b5f9ae51b0a49b1971d4c634c06efab645614d905077be305c355"
+platform = "aarch64-linux"
 
 [[sources]]
 name = "vscode"
