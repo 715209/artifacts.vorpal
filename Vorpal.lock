@@ -1601,6 +1601,14 @@ digest = "d3c19c1c1677f5d15ddf819b568ae045272410233d5abf96f3acc73d05a6989c"
 platform = "x86_64-linux"
 
 [[sources]]
+name = "btop"
+path = "https://github.com/aristocratos/btop/releases/download/v1.4.8/btop-x86_64-unknown-linux-musl.tar.gz"
+includes = []
+excludes = []
+digest = "687a2ae1244d9f6eb4280e8d49d986d689c6b8bd8fbdabf7996095267e09c54f"
+platform = "x86_64-linux"
+
+[[sources]]
 name = "cairo"
 path = "https://www.cairographics.org/releases/cairo-1.18.4.tar.xz"
 includes = []
@@ -1959,6 +1967,14 @@ includes = []
 excludes = []
 digest = "8204ab746effc28aa1dd329c50b585e86ff322607f255bea09e2bd654b4fcdb8"
 platform = "aarch64-darwin"
+
+[[sources]]
+name = "discord"
+path = "https://dl.discordapp.net/apps/linux/1.0.172/discord-1.0.172.tar.gz"
+includes = []
+excludes = []
+digest = "d3784742472ed408efd2f0ae3008ee96762cfd347133803c74ec0bc17e9d82a5"
+platform = "x86_64-linux"
 
 [[sources]]
 name = "dls-dockerfile-ast"
@@ -2454,6 +2470,14 @@ path = "https://sdk.vorpal.build/source/findutils-4.10.0.tar.xz"
 includes = []
 excludes = []
 digest = "242f804d87a5036bb0fab99966227dc61e853e5a67e1b10c3cc45681c792657e"
+platform = "x86_64-linux"
+
+[[sources]]
+name = "firefox"
+path = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/linux-x86_64/en-US/firefox-161.0.1.tar.xz"
+includes = []
+excludes = []
+digest = "d54c23b79f07dea720093baaea7140f29e2b776f1083ff7b18e52dc34ac4de88"
 platform = "x86_64-linux"
 
 [[sources]]
@@ -3033,6 +3057,14 @@ digest = "e87c4f2f8f873572a3739871403cf0ba14eb21ca4452075a119b1f48689306f3"
 platform = "aarch64-linux"
 
 [[sources]]
+name = "htop"
+path = "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz"
+includes = []
+excludes = []
+digest = "e3d39b4f07005020272b53125733dbfea4fd39a00bc1996844242d0f151cf85f"
+platform = "x86_64-linux"
+
+[[sources]]
 name = "hunk"
 path = "https://github.com/modem-dev/hunk/releases/download/v0.16.0/hunkdiff-darwin-arm64.tar.gz"
 includes = []
@@ -3406,6 +3438,14 @@ path = "https://github.com/jesseduffield/lazygit/releases/download/v0.44.1/lazyg
 includes = []
 excludes = []
 digest = "a96d8b341ccf9fe456c43ae04ecbc08a885f344d6f1ea5e6b805de3cb0ba8b53"
+platform = "x86_64-linux"
+
+[[sources]]
+name = "less"
+path = "https://greenwoodsoftware.com/less/less-710.tar.gz"
+includes = []
+excludes = []
+digest = "d9668ed23711291962e9ae5e1887d41b4ce37f5e2dd67f429a91691a9dc1ffea"
 platform = "x86_64-linux"
 
 [[sources]]
@@ -6479,6 +6519,14 @@ includes = []
 excludes = []
 digest = "c96d56c27c33fa4c7ce81a34281772bc84684f8ef119c061cb896864831827d6"
 platform = "x86_64-darwin"
+
+[[sources]]
+name = "vscode"
+path = "https://update.code.visualstudio.com/1.149.0/linux-x64/stable"
+includes = []
+excludes = []
+digest = "bcc491e86ad08fc560225b7dbfe6be9d4332663f8de33bae48553691be7572b0"
+platform = "x86_64-linux"
 
 [[sources]]
 name = "vscode-l10n"
