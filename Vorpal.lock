@@ -2482,6 +2482,22 @@ platform = "x86_64-linux"
 
 [[sources]]
 name = "firefox"
+path = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/mac/en-US/Firefox%20161.0.1.pkg"
+includes = []
+excludes = []
+digest = "20a376f6d50c9197beaea66b9c2cb209dedc7336a0c6fd666c556f6692636d41"
+platform = "aarch64-darwin"
+
+[[sources]]
+name = "firefox"
+path = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/mac/en-US/Firefox%20161.0.1.pkg"
+includes = []
+excludes = []
+digest = "20a376f6d50c9197beaea66b9c2cb209dedc7336a0c6fd666c556f6692636d41"
+platform = "x86_64-darwin"
+
+[[sources]]
+name = "firefox"
 path = "https://download-installer.cdn.mozilla.net/pub/firefox/releases/161.0.1/linux-aarch64/en-US/firefox-161.0.1.tar.xz"
 includes = []
 excludes = []
@@ -6586,6 +6602,14 @@ platform = "x86_64-darwin"
 
 [[sources]]
 name = "vscode"
+path = "https://update.code.visualstudio.com/1.149.0/darwin-arm64/stable"
+includes = []
+excludes = []
+digest = "28abae26e8041899396c9cadcce27eeedea33ce2c2e523d3d31ceb2a13794b22"
+platform = "aarch64-darwin"
+
+[[sources]]
+name = "vscode"
 path = "https://update.code.visualstudio.com/1.149.0/linux-arm64/stable"
 includes = []
 excludes = []
@@ -6599,6 +6623,14 @@ includes = []
 excludes = []
 digest = "bcc491e86ad08fc560225b7dbfe6be9d4332663f8de33bae48553691be7572b0"
 platform = "x86_64-linux"
+
+[[sources]]
+name = "vscode"
+path = "https://update.code.visualstudio.com/1.149.0/darwin/stable"
+includes = []
+excludes = []
+digest = "d067547c22c52515e0966399c555bd8cc63faf63c411c64352672caef1212071"
+platform = "x86_64-darwin"
 
 [[sources]]
 name = "vscode-l10n"

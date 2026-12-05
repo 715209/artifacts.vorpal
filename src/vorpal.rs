@@ -61,6 +61,7 @@ async fn main() -> Result<()> {
     Eksctl::new().build(context).await?;
     Fd::new().build(context).await?;
     Ffmpeg::new().build(context).await?;
+    Firefox::new().build(context).await?;
     Fluxcd::new().build(context).await?;
     Fzf::new().build(context).await?;
     Gitleaks::new().build(context).await?;
@@ -126,6 +127,7 @@ async fn main() -> Result<()> {
     Uv::new().build(context).await?;
     Vhs::new().build(context).await?;
     Virtctl::new().build(context).await?;
+    Vscode::new().build(context).await?;
     VscodeLangserversExtracted::new().build(context).await?;
     X264::new().build(context).await?;
     YamlLanguageServer::new().build(context).await?;
@@ -143,7 +145,6 @@ async fn main() -> Result<()> {
             Discord::new().build(context).await?;
         }
 
-        Firefox::new().build(context).await?;
         Fontconfig::new().build(context).await?;
         Freetype::new().build(context).await?;
         Fribidi::new().build(context).await?;
@@ -160,7 +161,6 @@ async fn main() -> Result<()> {
         Pcre2::new().build(context).await?;
         Pixman::new().build(context).await?;
         Seatd::new().build(context).await?;
-        Vscode::new().build(context).await?;
         XkeyboardConfig::new().build(context).await?;
     }
 
